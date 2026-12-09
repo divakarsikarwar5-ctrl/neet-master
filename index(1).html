@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>NEET Master</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--sky:#eaf4ff;--green:#16845b;--red:#c0392b;--ink:#172b4d;--muted:#62748a;--line:#dce5ee;--paper:#fff;--bg:#f3f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif}
+header{background:linear-gradient(125deg,#102a43,#1769aa);color:white;padding:22px 16px 18px}
+.wrap{max-width:1050px;margin:auto;padding:0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:26px;margin:0}header p{margin:6px 0 0;color:#e4f1ff}
+.pill{background:#ffffff20;border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0 2px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650;cursor:pointer}
+nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+main{padding:16px 0 36px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #102a4308}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--sky);padding:14px;border-radius:12px}.stat strong{display:block;font-size:25px;color:var(--blue)}
+.muted{color:var(--muted);font-size:13px}.subject-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.subject-row button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font-weight:650;cursor:pointer}
+.subject-row button{background:#eaf4ff;color:var(--blue)}.subject-row button.active{background:var(--blue);color:white}
+.question{font-size:17px;font-weight:650;line-height:1.5;margin:10px 0}
+.option{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;color:var(--ink);cursor:pointer}
+.option:hover{border-color:var(--blue);background:#f6fbff}.option:disabled{cursor:default}
+.option.correct{border-color:var(--green);background:#e9f8f1}.option.wrong{border-color:var(--red);background:#fff0ee}
+.feedback{padding:12px;border-radius:10px;background:#f1f6fa;margin-top:10px;line-height:1.5}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+input[type=text],select{padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;max-width:100%}
+.note{padding:12px;border-left:4px solid var(--blue);background:#f5f9fd;border-radius:8px;margin:9px 0;line-height:1.5}
+.progress{height:10px;background:#e5edf4;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
+.checkline{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:14px}
+@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}h1{font-size:23px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><h1>🎓 NEET Master</h1><p>रोज़ अभ्यास करें, अपनी तैयारी आगे बढ़ाएँ।</p></div><span class="pill">आपका स्टडी डैशबोर्ड</span></div>
+</div></header>
+<div class="wrap">
+<nav aria-label="मुख्य मेन्यू">
+ <button class="active" data-tab="home">होम</button><button data-tab="practice">प्रैक्टिस</button><button data-tab="mock">मॉक टेस्ट</button><button data-tab="notes">स्टडी नोट्स</button><button data-tab="saved">बुकमार्क</button><button data-tab="progress">मेरी प्रगति</button>
+</nav>
+<main>
+<section id="home" class="tab">
+ <div class="panel"><h2>नमस्ते! पढ़ाई शुरू करें 👋</h2><p>आज का छोटा लक्ष्य पूरा करें। नियमित अभ्यास से तैयारी बेहतर होती है।</p>
+ <div class="grid"><div class="stat"><strong id="answered">0</strong><span>हल किए प्रश्न</span></div><div class="stat"><strong id="bookmarked">0</strong><span>बुकमार्क प्रश्न</span></div><div class="stat"><strong id="accuracy">0%</strong><span>सही जवाब</span></div></div></div>
+ <div class="panel"><h2>आज के लक्ष्य</h2><label class="checkline"><input type="checkbox" class="goal"> बायोलॉजी के 20 प्रश्न</label><label class="checkline"><input type="checkbox" class="goal"> केमिस्ट्री के 15 प्रश्न</label><label class="checkline"><input type="checkbox" class="goal"> फिजिक्स के 15 प्रश्न</label><label class="checkline"><input type="checkbox" class="goal"> 30 मिनट रिवीजन</label><p class="muted" id="goalText">0/4 लक्ष्य पूरे</p><div class="progress"><span id="goalBar"></span></div></div>
+ <div class="panel"><h2>शुरुआत कैसे करें?</h2><p>प्रैक्टिस में विषय चुनकर सवाल हल करें। मॉक टेस्ट में 10 नमूना प्रश्न मिलेंगे। नोट्स में छोटे रिवीजन पॉइंट दिए गए हैं।</p></div>
+</section>
+<section id="practice" class="tab hidden">
+ <div class="panel"><div class="row"><h2>प्रश्न अभ्यास</h2><span class="muted" id="practiceCount"></span></div>
+ <div class="subject-row"><button class="active" data-subject="सभी">सभी</button><button data-subject="जीव विज्ञान">जीव विज्ञान</button><button data-subject="रसायन विज्ञान">रसायन विज्ञान</button><button data-subject="भौतिक विज्ञान">भौतिक विज्ञान</button></div>
+ <div id="questionArea"></div></div>
+</section>
+<section id="mock" class="tab hidden">
+ <div class="panel"><h2>मिनी मॉक टेस्ट</h2><p>इस अभ्यास टेस्ट में 10 नमूना प्रश्न हैं। सही उत्तर के 4 अंक और गलत उत्तर पर 1 अंक घटेगा।</p><div class="row"><span id="mockStatus">टेस्ट शुरू करने के लिए बटन दबाएँ।</span><button class="btn" id="startMock">टेस्ट शुरू करें</button></div><div id="mockArea"></div></div>
+</section>
+<section id="notes" class="tab hidden">
+ <div class="panel"><h2>स्टडी नोट्स – जल्दी रिवीजन</h2>
+ <h3>जीव विज्ञान</h3><div class="note"><b>कोशिका:</b> कोशिका जीवन की संरचनात्मक और क्रियात्मक इकाई है। माइटोकॉन्ड्रिया में कोशिकीय श्वसन से ATP बनता है।</div><div class="note"><b>प्रकाश संश्लेषण:</b> हरे पौधे प्रकाश ऊर्जा की मदद से कार्बन डाइऑक्साइड और पानी से भोजन बनाते हैं।</div>
+ <h3>रसायन विज्ञान</h3><div class="note"><b>परमाणु संख्या:</b> किसी तत्व के परमाणु में प्रोटॉनों की संख्या उसकी परमाणु संख्या कहलाती है।</div><div class="note"><b>pH:</b> pH किसी जलीय घोल की अम्लीय या क्षारीय प्रकृति बताने का पैमाना है।</div>
+ <h3>भौतिक विज्ञान</h3><div class="note"><b>न्यूटन का दूसरा नियम:</b> बल = द्रव्यमान × त्वरण (F = ma)।</div><div class="note"><b>ओम का नियम:</b> नियत ताप पर V = IR।</div>
+ <p class="muted">ये शुरुआती रिवीजन नोट्स हैं, पूरी NCERT सामग्री नहीं।</p></div>
+</section>
+<section id="saved" class="tab hidden"><div class="panel"><h2>बुकमार्क किए गए प्रश्न</h2><div id="savedArea">अभी कोई प्रश्न सेव नहीं है।</div></div></section>
+<section id="progress" class="tab hidden"><div class="panel"><h2>मेरी प्रगति</h2><div class="grid"><div class="stat"><strong id="pTotal">0</strong>कुल प्रयास</div><div class="stat"><strong id="pCorrect">0</strong>सही उत्तर</div><div class="stat"><strong id="pAccuracy">0%</strong>सटीकता</div></div><p>यह जानकारी इसी डिवाइस के ब्राउज़र में सेव रहती है।</p><button class="btn" id="resetData">प्रगति रीसेट करें</button></div></section>
+</main><footer>NEET Master • अभ्यास के लिए नमूना संस्करण</footer>
+</div>
+<script>
+const questions=[
+{ s:"जीव विज्ञान",q:"कोशिका का ऊर्जा गृह किसे कहा जाता है?",o:["राइबोसोम","माइटोकॉन्ड्रिया","गॉल्जी बॉडी","लाइसोसोम"],a:1,e:"माइटोकॉन्ड्रिया में कोशिकीय श्वसन के दौरान ATP का निर्माण होता है।"},
+{ s:"जीव विज्ञान",q:"प्रकाश संश्लेषण मुख्य रूप से किस कोशिकांग में होता है?",o:["क्लोरोप्लास्ट","नाभिक","माइटोकॉन्ड्रिया","रिक्तिका"],a:0,e:"क्लोरोप्लास्ट में क्लोरोफिल होता है, जो प्रकाश ऊर्जा को पकड़ता है।"},
+{ s:"जीव विज्ञान",q:"मानव रक्त में ऑक्सीजन का परिवहन मुख्यतः कौन करता है?",o:["प्लेटलेट्स","हीमोग्लोबिन","प्लाज्मा प्रोटीन","श्वेत रक्त कोशिकाएँ"],a:1,e:"लाल रक्त कोशिकाओं में मौजूद हीमोग्लोबिन ऑक्सीजन से जुड़ता है।"},
+{ s:"जीव विज्ञान",q:"DNA का पूरा नाम क्या है?",o:["डाइऑक्सी राइबोन्यूक्लिक एसिड","राइबोन्यूक्लिक एसिड","अमीनो एसिड","न्यूक्लियर प्रोटीन"],a:0,e:"DNA का पूरा नाम Deoxyribonucleic Acid है।"},
+{ s:"रसायन विज्ञान",q:"जल का रासायनिक सूत्र क्या है?",o:["CO₂","H₂O","O₂","NaCl"],a:1,e:"पानी के एक अणु में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होता है।"},
+{ s:"रसायन विज्ञान",q:"किसी तत्व की परमाणु संख्या किसके बराबर होती है?",o:["न्यूट्रॉन","प्रोटॉन","प्रोटॉन + न्यूट्रॉन","इलेक्ट्रॉन + न्यूट्रॉन"],a:1,e:"परमाणु संख्या नाभिक में प्रोटॉनों की संख्या होती है।"},
+{ s:"रसायन विज्ञान",q:"pH 7 से कम होने पर घोल सामान्यतः कैसा होता है?",o:["क्षारीय","उदासीन","अम्लीय","लवणीय"],a:2,e:"25°C पर pH 7 से कम वाला जलीय घोल अम्लीय होता है।"},
+{ s:"भौतिक विज्ञान",q:"बल की SI इकाई क्या है?",o:["जूल","वाट","न्यूटन","पास्कल"],a:2,e:"बल की SI इकाई न्यूटन (N) है।"},
+{ s:"भौतिक विज्ञान",q:"ओम के नियम का सही समीकरण कौन-सा है?",o:["V = IR","P = mgh","F = ma²","E = mc"],a:0,e:"ओम के नियम के अनुसार V = IR, जहाँ V विभवांतर, I धारा और R प्रतिरोध है।"},
+{ s:"भौतिक विज्ञान",q:"निर्वात में प्रकाश की चाल लगभग कितनी होती है?",o:["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10⁵ m/s","3 × 10¹⁰ m/s"],a:1,e:"निर्वात में प्रकाश की चाल लगभग 3 × 10⁸ मीटर प्रति सेकंड है।"},
+{ s:"जीव विज्ञान",q:"मानव हृदय में कितने कक्ष होते हैं?",o:["दो","तीन","चार","पाँच"],a:2,e:"मानव हृदय में दो आलिंद और दो निलय होते हैं।"},
+{ s:"रसायन विज्ञान",q:"NaCl का सामान्य नाम क्या है?",o:["मीठा सोडा","खाने का नमक","धोने का सोडा","चूना"],a:1,e:"NaCl सोडियम क्लोराइड है, जिसे सामान्य नमक कहते हैं।"}
+];
+let selected="सभी", current=0, mockList=[],mockIndex=0,mockScore=0,mockDone=false;
+let data=JSON.parse(localStorage.getItem("neetMasterData")||'{"attempts":0,"correct":0,"saved":[]}');
+function persist(){localStorage.setItem("neetMasterData",JSON.stringify(data));updateStats()}
+function updateStats(){let acc=data.attempts?Math.round(data.correct/data.attempts*100):0;["answered","pTotal"].forEach(id=>document.getElementById(id).textContent=data.attempts);["accuracy","pAccuracy"].forEach(id=>document.getElementById(id).textContent=acc+"%");document.getElementById("pCorrect").textContent=data.correct;document.getElementById("bookmarked").textContent=data.saved.length}
+function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="saved")renderSaved()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function filtered(){return questions.map((q,i)=>({...q,id:i})).filter(q=>selected==="सभी"||q.s===selected)}
+function renderQuestion(){let list=filtered();if(!list.length)return;current=Math.min(current,list.length-1);let q=list[current],area=document.getElementById("questionArea");document.getElementById("practiceCount").textContent=`${current+1}/${list.length}`;area.innerHTML=`<div class="muted">${q.s}</div><div class="question">${q.q}</div>${q.o.map((v,i)=>`<button class="option" data-answer="${i}">${"ABCD"[i]}. ${v}</button>`).join("")}<div class="row"><button class="btn" id="prevQ">पिछला</button><button class="btn" id="nextQ">अगला प्रश्न</button><button class="btn" id="saveQ">${data.saved.includes(q.id)?"★ सेव है":"☆ बुकमार्क"}</button></div><div id="feedback"></div>`;
+area.querySelectorAll("[data-answer]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;let ans=+btn.dataset.answer;data.attempts++;if(ans===q.a)data.correct++;persist();area.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===ans&&ans!==q.a)b.classList.add("wrong")});document.getElementById("feedback").innerHTML=`<div class="feedback"><b>${ans===q.a?"सही जवाब!":"सही जवाब: "+ "ABCD"[q.a]}</b><br>${q.e}</div>`}));document.getElementById("prevQ").onclick=()=>{current=(current-1+list.length)%list.length;renderQuestion()};document.getElementById("nextQ").onclick=()=>{current=(current+1)%list.length;renderQuestion()};document.getElementById("saveQ").onclick=()=>{if(data.saved.includes(q.id))data.saved=data.saved.filter(x=>x!==q.id);else data.saved.push(q.id);persist();renderQuestion()}}
+document.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>{selected=b.dataset.subject;current=0;document.querySelectorAll("[data-subject]").forEach(x=>x.classList.toggle("active",x===b));renderQuestion()});
+function renderSaved(){let a=document.getElementById("savedArea");if(!data.saved.length){a.textContent="अभी कोई प्रश्न सेव नहीं है।";return}a.innerHTML=data.saved.map(id=>{let q=questions[id];return `<div class="note"><b>${q.s}: ${q.q}</b><br>उत्तर: ${q.o[q.a]}<br><span class="muted">${q.e}</span><br><button class="btn" data-remove="${id}">हटाएँ</button></div>`}).join("");a.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{data.saved=data.saved.filter(x=>x!==+b.dataset.remove);persist();renderSaved()})}
+document.getElementById("startMock").onclick=()=>{mockList=[...questions].sort(()=>Math.random()-.5).slice(0,10);mockIndex=0;mockScore=0;mockDone=false;renderMock()};
+function renderMock(){let a=document.getElementById("mockArea");if(mockIndex>=mockList.length){document.getElementById("mockStatus").textContent=`टेस्ट पूरा! आपका स्कोर: ${mockScore} / 40`;a.innerHTML="<p>अच्छा प्रयास! गलत उत्तरों को दोबारा पढ़ें।</p>";return}let q=mockList[mockIndex];document.getElementById("mockStatus").textContent=`प्रश्न ${mockIndex+1} / ${mockList.length} • स्कोर ${mockScore}`;a.innerHTML=`<p class="muted">${q.s}</p><div class="question">${q.q}</div>${q.o.map((v,i)=>`<button class="option" data-mock="${i}">${"ABCD"[i]}. ${v}</button>`).join("")}<div id="mockFeedback"></div>`;a.querySelectorAll("[data-mock]").forEach(b=>b.onclick=()=>{if(mockDone)return;mockDone=true;let n=+b.dataset.mock;mockScore+=n===q.a?4:-1;a.querySelectorAll(".option").forEach((x,i)=>{x.disabled=true;if(i===q.a)x.classList.add("correct");if(i===n&&n!==q.a)x.classList.add("wrong")});document.getElementById("mockFeedback").innerHTML=`<div class="feedback">${n===q.a?"सही!":"सही उत्तर: "+q.o[q.a]}<br>${q.e}<br><button class="btn" id="mockNext">अगला</button></div>`;document.getElementById("mockNext").onclick=()=>{mockIndex++;mockDone=false;renderMock()}})}
+document.querySelectorAll(".goal").forEach(x=>x.addEventListener("change",()=>{let n=[...document.querySelectorAll(".goal")].filter(y=>y.checked).length;document.getElementById("goalText").textContent=`${n}/4 लक्ष्य पूरे`;document.getElementById("goalBar").style.width=(n*25)+"%"}));
+document.getElementById("resetData").onclick=()=>{if(confirm("क्या आप अपनी सेव की हुई प्रगति रीसेट करना चाहते हैं?")){data={attempts:0,correct:0,saved:[]};persist();renderSaved()}};
+updateStats();renderQuestion();
+</script>
+</body>
+</html>
