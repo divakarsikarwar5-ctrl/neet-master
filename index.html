@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35"><title>NEET Master</title>
+<style>
+:root{--green:#123b35;--mint:#dff4e9;--ink:#172b28;--muted:#667773;--paper:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:24px max(18px,calc((100% - 1050px)/2)) 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:24px;font-weight:800}.tag{opacity:.8;font-size:13px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:650}.lang{background:#ffffff20;color:white;border:1px solid #ffffff55}
+.hero{margin-top:24px;max-width:650px}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:0 0 10px}.hero p{margin:0;color:#d3e5df}
+.wrap{max-width:1050px;margin:22px auto;padding:0 16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat,.panel,.tile{background:white;border:1px solid #e5ece8;border-radius:18px;padding:17px}.stat b{display:block;font-size:25px;color:var(--green)}.stat span,.muted{color:var(--muted);font-size:13px}
+.section-title{font-size:20px;margin:26px 0 12px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{cursor:pointer;text-align:left}.tile:hover{border-color:#8db9a7}.emoji{font-size:26px}.tile h3{margin:8px 0 4px}.tile p{margin:0;color:var(--muted);font-size:13px}
+.panel{margin-top:18px}.panel h2{margin:0 0 8px;font-size:20px}.soft{background:var(--mint);color:var(--green)}
+.question{font-size:18px;font-weight:700;margin:18px 0}.options{display:grid;gap:9px}.options button{background:#f3f7f5;border:1px solid #dce8e2;text-align:left}
+.options button:disabled{cursor:default}.options button.correct{background:#e1f5e8;border-color:#65a77e}.options button.wrong{background:#fff0ed;border-color:#d68c7c}
+.note{background:#f0f7f3;border-radius:12px;padding:12px;margin:10px 0}.hidden{display:none}.progress{height:9px;background:#e6eee9;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:#39956c;width:0}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px}@media(max-width:650px){.stats{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;align-items:center}.tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">🧬 NEET Master</div><div class="tag">Learn • Practice • Improve</div></div><button class="lang" id="langBtn">English</button></div>
+<div class="hero"><h1 id="heroTitle">NEET की तैयारी, अब एक जगह।</h1><p id="heroSub">रोज़ थोड़ा पढ़ें, सवाल हल करें और अपनी प्रगति देखें।</p></div></header>
+<main class="wrap">
+<div class="stats"><div class="stat"><b id="done">0</b><span id="stat1">हल किए गए सवाल</span></div><div class="stat"><b id="score">—</b><span id="stat2">सही जवाब</span></div><div class="stat"><b id="saved">0</b><span id="stat3">बुकमार्क</span></div></div>
+<h2 class="section-title" id="subjectsTitle">अपना विषय चुनें</h2>
+<div class="tiles">
+<button class="tile" onclick="start('Physics')"><span class="emoji">⚡</span><h3>Physics</h3><p>Concepts और numericals</p></button>
+<button class="tile" onclick="start('Chemistry')"><span class="emoji">⚗️</span><h3>Chemistry</h3><p>Reactions और concepts</p></button>
+<button class="tile" onclick="start('Biology')"><span class="emoji">🌿</span><h3>Biology</h3><p>जीव विज्ञान की practice</p></button>
+</div>
+<section class="panel hidden" id="quiz"><div class="muted" id="quizSubject"></div><div class="question" id="question"></div><div class="options" id="options"></div><p id="feedback" aria-live="polite"></p><button class="soft hidden" id="next" onclick="nextQ()">अगला सवाल</button></section>
+<section class="panel"><h2>📘 जल्दी दोहराएँ</h2><div class="note"><b>Physics:</b> वेग = विस्थापन / समय। SI मात्रक m/s है।</div><div class="note"><b>Chemistry:</b> परमाणु क्रमांक = प्रोटॉनों की संख्या।</div><div class="note"><b>Biology:</b> कोशिका जीवन की मूल संरचनात्मक और क्रियात्मक इकाई है।</div><p class="muted">ये शुरुआती नोट्स हैं; पढ़ाई के साथ NCERT और आधिकारिक NEET syllabus ज़रूर देखें।</p></section>
+<section class="panel"><h2>🗓️ आज का छोटा लक्ष्य</h2><label><input type="checkbox" onchange="savePlan()"> 30 मिनट Biology पढ़ें</label><br><label><input type="checkbox" onchange="savePlan()"> 20 MCQ हल करें</label><br><label><input type="checkbox" onchange="savePlan()"> गलत सवाल दोहराएँ</label><div class="progress" style="margin-top:14px"><i id="planBar"></i></div><p class="muted" id="planText">0/3 लक्ष्य पूरे</p></section>
+<div class="foot">NEET Master • शुरुआती अभ्यास संस्करण</div></main>
+<script>
+const bank={
+Physics:[{q:"बल (Force) का SI मात्रक क्या है?",o:["जूल","न्यूटन","वाट","पास्कल"],a:1,e:"बल का SI मात्रक न्यूटन (N) है।"},{q:"वेग किस प्रकार की राशि है?",o:["अदिश","सदिश","दोनों नहीं","निश्चित नहीं"],a:1,e:"वेग में परिमाण और दिशा दोनों होते हैं, इसलिए यह सदिश राशि है।"}],
+Chemistry:[{q:"जल का रासायनिक सूत्र क्या है?",o:["CO₂","H₂O","O₂","NaCl"],a:1,e:"जल के एक अणु में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होता है।"},{q:"25°C पर उदासीन विलयन का pH कितना होता है?",o:["0","7","10","14"],a:1,e:"25°C पर उदासीन विलयन का pH 7 होता है।"}],
+Biology:[{q:"कोशिका का पावरहाउस किसे कहते हैं?",o:["राइबोसोम","न्यूक्लियस","माइटोकॉन्ड्रिया","गॉल्जी बॉडी"],a:2,e:"माइटोकॉन्ड्रिया में कोशिकीय श्वसन से ATP बनता है।"},{q:"पौधों में प्रकाश संश्लेषण मुख्यतः कहाँ होता है?",o:["माइटोकॉन्ड्रिया","क्लोरोप्लास्ट","न्यूक्लियस","रिक्तिका"],a:1,e:"क्लोरोप्लास्ट में क्लोरोफिल होता है और प्रकाश संश्लेषण होता है।"}]};
+let subject="",index=0,answered=false,done=+(localStorage.done||0),correct=+(localStorage.correct||0),saved=+(localStorage.saved||0);
+function stats(){document.getElementById('done').textContent=done;document.getElementById('score').textContent=done?Math.round(correct/done*100)+"%":"—";document.getElementById('saved').textContent=saved}
+function start(s){subject=s;index=0;document.getElementById('quiz').classList.remove('hidden');showQ();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
+function showQ(){answered=false;let q=bank[subject][index];document.getElementById('quizSubject').textContent=subject+" • "+(index+1)+"/"+bank[subject].length;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent="";document.getElementById('next').classList.add('hidden');let el=document.getElementById('options');el.innerHTML="";q.o.forEach((v,i)=>{let b=document.createElement('button');b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);el.appendChild(b)});let mark=document.createElement('button');mark.textContent="☆ बुकमार्क";mark.className="soft";mark.onclick=()=>{saved++;localStorage.saved=saved;stats();mark.textContent="★ सेव हो गया";mark.disabled=true};el.appendChild(mark)}
+function choose(i){if(answered)return;answered=true;let q=bank[subject][index];done++;if(i===q.a)correct++;localStorage.done=done;localStorage.correct=correct;stats();[...document.getElementById('options').querySelectorAll('button')].slice(0,4).forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add('correct');else if(n===i)b.classList.add('wrong')});document.getElementById('feedback').textContent=(i===q.a?"सही जवाब! ":"सही जवाब: "+q.o[q.a]+". ")+q.e;document.getElementById('next').classList.remove('hidden')}
+function nextQ(){index++;if(index<bank[subject].length)showQ();else{document.getElementById('question').textContent="अभ्यास पूरा हुआ!";document.getElementById('options').innerHTML="";document.getElementById('feedback').textContent="बहुत अच्छा। दूसरा विषय चुनकर अभ्यास जारी रखें।";document.getElementById('next').classList.add('hidden')}}
+function savePlan(){let c=[...document.querySelectorAll('input[type=checkbox]')],n=c.filter(x=>x.checked).length;document.getElementById('planBar').style.width=(n/3*100)+"%";document.getElementById('planText').textContent=n+"/3 लक्ष्य पूरे"}
+stats();let english=false;document.getElementById('langBtn').onclick=()=>{english=!english;document.getElementById('langBtn').textContent=english?"हिंदी":"English";document.getElementById('heroTitle').textContent=english?"Prepare for NEET, all in one place.":"NEET की तैयारी, अब एक जगह।";document.getElementById('heroSub').textContent=english?"Study a little every day, practice questions and track your progress.":"रोज़ थोड़ा पढ़ें, सवाल हल करें और अपनी प्रगति देखें।";document.getElementById('subjectsTitle').textContent=english?"Choose a subject":"अपना विषय चुनें";document.getElementById('stat1').textContent=english?"Questions attempted":"हल किए गए सवाल";document.getElementById('stat2').textContent=english?"Correct answers":"सही जवाब";document.getElementById('stat3').textContent=english?"Bookmarks":"बुकमार्क"};
+</script></body></html>
